@@ -6,6 +6,8 @@ today and structured so a real YAM (i2rt CAN + cameras) drops in behind one
 interface later. It ships a **live 3-D web viewer** that renders the arm in the
 browser — no Node/npm build required.
 
+[![Watch a short recording of the MuJoCo browser viewer](https://raw.githubusercontent.com/linder0/portfolio/280945177b729f7f38592e1d73fc255ad3b87269/public/videos/playground/yam-arm-harness-poster.jpg)](https://t3yt8c1wodbqpdkv.public.blob.vercel-storage.com/yam-arm-harness.mp4)
+
 Manipulation here is a different paradigm from locomotion RL: teleoperate →
 record demos → train ACT/Diffusion (LeRobot) → deploy, rather than on-policy RL.
 The project keeps the same good habits as its locomotion sibling
