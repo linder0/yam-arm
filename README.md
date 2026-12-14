@@ -41,13 +41,16 @@ teleop / autopilot ──► record demos ──► lerobot-train ──► eval
 
 ```bash
 python3.12 -m venv .venv-yam && source .venv-yam/bin/activate
-pip install -r requirements.txt
+python -m pip install 'mujoco>=3.1.3' 'numpy>=1.24' 'imageio>=2.30' 'imageio-ffmpeg>=0.4'
 ```
 
-The sim, viewer, teleop, and demo collection run with just
-`mujoco`/`numpy`/`imageio`. Training (`train.py`) and trained-policy eval add the
-heavier `lerobot` + `torch`; those steps print install guidance if the stack
-isn't present.
+These packages cover the simulator, viewer, teleoperation, and demo collection.
+For browser chat, training, or evaluation with a trained policy, install the
+full dependency set in the same environment.
+
+```bash
+python -m pip install -r requirements.txt
+```
 
 Quick sanity check of the model:
 
