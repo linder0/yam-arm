@@ -114,9 +114,31 @@ python -m yam.agent --demo      # scripted pass through the skills; validates th
 python -m yam.mcp_server        # MCP server on stdio + live viewer at :8765
 ```
 
-`.cursor/mcp.json` registers the server as `yam-arm` in Cursor: enable it in
-Cursor Settings → MCP, then ask the agent to e.g. "pick up the cube and place
-it on the target" and watch it work at http://localhost:8765.
+Create `.cursor/mcp.json` in the checkout. Replace
+`/absolute/path/to/yam-arm` in both places with the path to your checkout.
+
+```json
+{
+  "mcpServers": {
+    "yam-arm": {
+      "type": "stdio",
+      "command": "/absolute/path/to/yam-arm/.venv-yam/bin/python",
+      "args": [
+        "-m",
+        "yam.mcp_server"
+      ],
+      "env": {
+        "PYTHONPATH": "/absolute/path/to/yam-arm"
+      }
+    }
+  }
+}
+```
+
+Enable `yam-arm` in Cursor’s MCP settings. You can ask it to pick up the cube
+and watch the simulation at http://localhost:8765. If `python -m yam` is
+already running, change `args` to `["-m", "yam.mcp_bridge"]` to use the same
+simulator.
 
 Tools: `think` (chain of thought), `reset`, `get_state` (joint angles + EE
 pose + privileged sim ground truth + grasp hints), `get_camera_image`
